@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width,initial-scale=1"/>
+    <title>Bem-vindo</title>
+</head>
+<body style="margin:0;padding:0;background:#f5f7fb">
+<table role="presentation" width="100%" cellspacing="0" cellpadding="0" style="background:#f5f7fb">
+    <tr>
+        <td align="center" style="padding:32px 16px">
+            <table role="presentation" width="600" cellspacing="0" cellpadding="0" style="max-width:600px;background:#ffffff;border-radius:12px;overflow:hidden">
+                <!-- Header com logo -->
+                <tr>
+                    <td align="center" style="padding:24px 24px 8px 24px">
+                        {{LOGO_BLOCK}}
+                    </td>
+                </tr>
+
+                <!-- Título -->
+                <tr>
+                    <td align="center" style="padding:8px 24px 0 24px">
+                        <h1 style="margin:0;font-family:Arial,Helvetica,sans-serif;font-size:28px;line-height:36px;color:#111">
+                            Bem-vindo, {{NAME}}!
+                        </h1>
+                        <p style="margin:10px 0 0 0;font-family:Arial,Helvetica,sans-serif;color:#555;font-size:14px;line-height:22px">
+                            Sua loja <b>{{STORE_NAME}}</b> foi criada com sucesso.
+                        </p>
+                    </td>
+                </tr>
+
+                <!-- Cartão de dados -->
+                <tr>
+                    <td style="padding:16px 24px">
+                        <div style="background:#eef2ff;border-radius:10px;padding:14px 18px;font-family:Arial,Helvetica,sans-serif;color:#111">
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0">
+                                <tr>
+                                    <td style="padding:4px 0;width:110px;color:#555">Login:</td>
+                                    <td style="padding:4px 0"><b>{{EMAIL}}</b></td>
+                                </tr>
+                                <tr>
+                                    <td style="padding:4px 0;width:110px;color:#555">Subdomínio:</td>
+                                    <td style="padding:4px 0"><code>{{SUBDOMAIN}}</code></td>
+                                </tr>
+                            </table>
+                        </div>
+                    </td>
+                </tr>
+
+                <!-- CTA -->
+                <tr>
+                    <td align="center" style="padding:6px 24px 4px 24px">
+                        <a href="{{MANAGE_URL}}"
+                           style="display:inline-block;background:#4f46e5;color:#fff;text-decoration:none;
+                          padding:12px 22px;border-radius:8px;font-family:Arial,Helvetica,sans-serif;
+                          font-weight:bold">ACESSAR PAINEL</a>
+                    </td>
+                </tr>
+
+                <!-- O que você pode fazer -->
+                <tr>
+                    <td style="padding:12px 24px 8px 24px">
+                        <h3 style="margin:12px 0 6px 0;font-family:Arial,Helvetica,sans-serif;color:#111">O que você pode fazer no Ecom SaaS</h3>
+                        <ul style="margin:8px 0 0 18px;padding:0;font-family:Arial,Helvetica,sans-serif;color:#333;font-size:14px;line-height:22px">
+                            <li>Receber pagamentos online (checkout e webhook prontos para Mercado Pago).</li>
+                            <li>Integrar ao <b>ERP Bling</b> para catálogo e pedidos.</li>
+                            <li>Gerenciar produtos, categorias e variações com fotos e estoque.</li>
+                            <li>Publicar sua loja com subdomínio próprio (ex.: <code>minhaloja.seusite.com</code>).</li>
+                            <li>Segurança com JWT, controle de usuários e permissões.</li>
+                            <li>Dashboard e relatórios básicos de vendas.</li>
+                        </ul>
+                    </td>
+                </tr>
+
+                <!-- Social -->
+                <tr>
+                    <td align="center" style="padding:10px 24px 18px 24px">
+                        {{SOCIAL_BLOCK}}
+                    </td>
+                </tr>
+
+                <!-- Rodapé -->
+                <tr>
+                    <td align="center" style="padding:8px 16px 20px 16px">
+                        <div style="font-family:Arial,Helvetica,sans-serif;color:#9aa4b2;font-size:11px;line-height:16px">
+                            © {{YEAR}} {{BRAND_NAME}} · Todos os direitos reservados ·
+                            <a href="{{BRAND_URL}}" style="color:#9aa4b2;text-decoration:underline">{{BRAND_URL}}</a>
+                        </div>
+                        <div style="font-family:Arial,Helvetica,sans-serif;color:#999;font-size:11px;margin-top:6px">
+                            Se não foi você, ignore este e-mail.
+                        </div>
+                    </td>
+                </tr>
+            </table>
+        </td>
+    </tr>
+</table>
+</body>
+</html>

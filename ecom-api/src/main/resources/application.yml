@@ -1,0 +1,97 @@
+server:
+  port: 8080
+
+spring:
+  datasource:
+    url: jdbc:postgresql://localhost:5432/ecom_saas
+    username: ecom
+    password: ecom
+  jpa:
+    hibernate:
+      ddl-auto: validate
+    properties:
+      hibernate.format_sql: true
+      hibernate.jdbc.time_zone: UTC
+  flyway:
+    enabled: true
+    locations: classpath:db/migration
+  output:
+    ansi:
+      enabled: always
+  mail:
+    host: email-ssl.com.br
+    port: 465
+    username: contato@itcodetech.com.br
+    password: 'Itcode@123#Developer'
+    protocol: smtp
+    default-encoding: UTF-8
+    properties:
+      mail.smtp.auth: true
+      mail.smtp.ssl.enable: true            # SSL/TLS implícito (porta 465)
+      mail.smtp.starttls.enable: false      # garante que não tentará STARTTLS
+      mail.smtp.ssl.trust: email-ssl.com.br # evita erro de CN/SAN
+      mail.smtp.connectiontimeout: 10000
+      mail.smtp.timeout: 10000
+      mail.smtp.writetimeout: 10000
+app:
+  portalBaseUrl: "http://localhost:5173"
+  brand:
+    name: "Ecom SaaS"
+    url: "http://localhost:5173"
+    logoPath: "email/brand/logo.png"   # classpath
+    socials:
+      facebook: "https://www.facebook.com/itcodetech"
+      instagram: "https://www.instagram.com/itcodetech/"
+      linkedin: "https://www.linkedin.com/company/itcode-tech-systems-ltda/?viewAsMember=true"
+      youtube: "https://www.youtube.com/@itcodetechsystems"
+      whatsapp: "https://wa.me/54981593425"
+  emails:
+    from: "contato@itcodetech.com.br"
+    name: "Ecom SaaS"
+management:
+  endpoints:
+    web:
+      exposure:
+        include: "health,info"
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+    enabled: true
+  swagger-ui:
+    path: /swagger-ui/index.html
+    operationsSorter: alpha
+    tagsSorter: alpha
+jwt:
+  issuer: "ecom-saas"
+  secret: "hjHbD8mMnjw8beS10SlKRWMh2fgDV22xoS0kr53xsXE="
+  accessTokenMinutes: 60
+  refreshTokenDays: 15
+
+logging:
+  file:
+    name: logs/ecom-saas.log   # grava também em arquivo (logs/ecom-saas.log)
+  pattern:
+    console: "%d{HH:mm:ss.SSS} %highlight(%-5level) [%15.15t] %cyan(%logger{36}) - %msg%n"
+
+  level:
+    root: INFO
+
+    # Nossos pacotes
+    com.itcodetech.ecom: INFO
+    com.itcodetech.ecom.api.services.EmailService: DEBUG
+    com.itcodetech.ecom.api.events.WelcomeEmailListener: DEBUG
+    com.itcodetech.ecom.api.events.VerificationMailListener: DEBUG
+    com.itcodetech.ecom.auth.service.EmailVerificationCodeService: DEBUG
+
+    # Para ver disparo de eventos pós-commit
+    org.springframework.transaction.event: DEBUG
+
+    # E-mail (JavaMail/Spring Mail)
+    org.springframework.mail: INFO
+
+    # SQL do Hibernate
+    org.hibernate.SQL: DEBUG
+    # Bind de parâmetros (Hibernate 6)
+    org.hibernate.orm.jdbc.bind: TRACE
+    # (para projetos mais antigos pode ser este:)
+    # org.hibernate.type.descriptor.sql.BasicBinder: TRACE
